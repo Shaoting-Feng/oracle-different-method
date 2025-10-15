@@ -1,0 +1,42 @@
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/oracle_different_method$ python3 combine_dataset.py '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/hotpotqa.csv' '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/lcc.csv' '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/passage_retrieval_en.csv' '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/qasper.csv' '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/qmsum.csv' '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/repobench_p_e.csv' --out30 one_round.csv --out60 two_rounds.csv --n 200
+
+(LMCache) ubuntu@lccn01:~/shaotingf/cacheserve/LMCache/serve$ bash start_engine.sh
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/oracle_different_method$ python3 send_request.py -m meta-llama/Llama-3.1-8B-Instruct -f '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/two_rounds.csv' -o '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/kivi_results.csv' -p 8197
+SOMETIMES NEED TO CHANGE `dataset_csv` in `LMCache/config/qmsum.yaml`.
+
+(kvpress) ubuntu@lccn01:~/shaotingf/cacheserve/kvpress_usage$ python3 use_duoattention_press.py --input-csv '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/one_round.csv' --output-csv '/home/ubuntu/shaotingf/cacheserve/oracle_different_method/duo_results.csv'
+REMEMBER TO CHANGE the `csv_file = "duo_compression_ratios.csv"` in `kvpress/presses/duo_attention_press.py`.
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/oracle_different_method$ python3 evaluate_end_to_end.py --input-kivi-file kivi_results.csv --input-duo-file duo_results.csv --output-file evaluated_results.csv
+
+(GEAR) ubuntu@lccn01:~/shaotingf/cacheserve/GEAR/GenerationBench/GenerationTest$ python evaluation_csv.py   --input-csv /home/ubuntu/shaotingf/cacheserve/oracle_different_method/one_round.csv   --output-csv /home/ubuntu/shaotingf/cacheserve/oracle_different_method/gear_results.csv   --model meta-llama/Meta-Llama-3-8B   --batch_size 1   --compress_method GEAR   --attention_number 32   --quantize_bit 2   --group_size 64   --loop 3   --prefillrank 4   --prefillrankv 4   --rank 2   --rankv 2   --left 0.02   --streaming   --streaming_gap 64
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/RULER/scripts$ python data/prepare.py   --save_dir ./mydata/4K   --benchmark synthetic   --task cwe   --tokenizer_path meta-llama/Llama-3.1-8B-Instruct   --tokenizer_type hf   --max_seq_length 4000   --num_samples 200   --model_template_type base
+TASK_NAME is picked from `RULER/scripts/synthetic.yaml`.
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/RULER/scripts/mydata$ python send_request.py   --model meta-llama/Llama-3.1-8B-Instruct   --input cwe/validation.jsonl   --output cwe/output.csv   --port 8197   --max_tokens 100
+
+(kvpress) ubuntu@lccn01:~/shaotingf/cacheserve/kvpress_usage$ python3 run_jsonl_with_duoattention.py --input-jsonl /home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/cwe/validation.jsonl   --output-csv /home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/cwe/output_duo.jsonl  --device 1 --rate-csv /home/ubuntu/shaotingf/cacheserve/kvpress_usage/duo_cwe.csv
+
+(kvpress) ubuntu@lccn01:~/shaotingf/cacheserve/kvpress_usage$ python3 run_jsonl_with_kvzip.py --input-jsonl /home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/cwe/validation.jsonl   --output-csv /home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/cwe/output_kvzip.jsonl --device 1
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/RULER/scripts/mydata$ python3 eval_csv.py --csv '/home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/4K/cwe/output.csv'
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/RULER/scripts/mydata$ python3 eval_jsonl.py --csv '/home/ubuntu/shaotingf/cacheserve/RULER/scripts/mydata/4K/fwe/output.csv' --k 3
+
+(press) ubuntu@lccn01:~/shaotingf/cacheserve/press$ python3 evaluate_similarity_abs.py   --ref /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/hotpotqa.csv   --preds /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.271428571.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.514285714.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.628571429.csv   --metric f1
+
+(press) ubuntu@lccn01:~/shaotingf/cacheserve/press$ python3 evaluate_similarity_abs.py   --ref /home/ubuntu/shaotingf/cacheserve/press/triviaqa/triviaqa.csv   --preds /home/ubuntu/shaotingf/cacheserve/press/triviaqa/results_rate_0.csv /home/ubuntu/shaotingf/cacheserve/press/triviaqa/results_rate_0.271428571.csv /home/ubuntu/shaotingf/cacheserve/press/triviaqa/results_rate_0.514285714.csv /home/ubuntu/shaotingf/cacheserve/press/triviaqa/results_rate_0.628571429.csv /home/ubuntu/shaotingf/cacheserve/press/triviaqa/results_rate_0.csv  --metric f1 --gt-comma-multiple
+
+(press) ubuntu@lccn01:~/shaotingf/cacheserve/press$ python3 choose_oracle_best.py --csv-files '/home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0_processed.csv' '/home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.271428571_processed.csv' '/home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.514285714_processed.csv' '/home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.628571429_processed.csv' --output-csv hotpotqa/combined.csv
+
+(press) ubuntu@lccn01:~/shaotingf/cacheserve/press$ python3 plot_joint.py /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0_processed.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.271428571_processed.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.514285714_processed.csv /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/results_rate_0.628571429_processed.csv --output hotpotqa/score_vs_size.png --combined /home/ubuntu/shaotingf/cacheserve/press/hotpotqa/combined.csv
+
+(press) ubuntu@lccn01:~/shaotingf/cacheserve/press$ python3 plot_length_bin.py   --dirs hotpotqa lcc_e qmsum repobench-p_e triviaqa   --rates 0 0.271428571 0.514285714 0.628571429   --outdir plot_length_bin
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/context_method$ python pick_longbench.py   --subsets narrativeqa qasper multifieldqa_en multifieldqa_zh             hotpotqa 2wikimqa musique dureader gov_report qmsum             multi_news vcsum trec triviaqa samsum   --total 200 --out longbench_text_qa_summ.csv
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/context_method$ OPENAI_API_KEY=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 python3 generate_qa_pairs.py --in longbench_text_qa_summ.csv --out enriched_output.csv --model gpt-5
+
+(cacheserve) ubuntu@lccn01:~/shaotingf/cacheserve/context_method$ python3 run_kvpress.py   --in enriched_output.csv   --out output_kvpress.csv   --device cuda:0   --duo-rate 0.5   --kvzip-rate 0.5   --duo-rate-csv duo_rates_log.csv   --temperature 0.0

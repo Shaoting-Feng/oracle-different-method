@@ -1,0 +1,106 @@
+dataset,length_bin,metric,mean
+hotpotqa,0k-5k,kivi score (truth),0.5614356983026868
+hotpotqa,5k-10k,kivi score (truth),0.5186337156269326
+hotpotqa,10k-15k,kivi score (truth),0.5507723974623666
+hotpotqa,15k-20k,kivi score (truth),
+hotpotqa,20k-25k,kivi score (truth),
+lcc,0k-5k,kivi score (truth),0.3317880634675401
+lcc,5k-10k,kivi score (truth),0.31346263583974515
+lcc,10k-15k,kivi score (truth),
+lcc,15k-20k,kivi score (truth),
+lcc,20k-25k,kivi score (truth),
+passage_retrieval_en,0k-5k,kivi score (truth),
+passage_retrieval_en,5k-10k,kivi score (truth),0.8113207547169812
+passage_retrieval_en,10k-15k,kivi score (truth),0.6585365853658537
+passage_retrieval_en,15k-20k,kivi score (truth),
+passage_retrieval_en,20k-25k,kivi score (truth),
+qasper,0k-5k,kivi score (truth),0.47933351251629863
+qasper,5k-10k,kivi score (truth),0.3412577769983432
+qasper,10k-15k,kivi score (truth),0.6853833215196553
+qasper,15k-20k,kivi score (truth),
+qasper,20k-25k,kivi score (truth),
+qmsum,0k-5k,kivi score (truth),0.21999275136176358
+qmsum,5k-10k,kivi score (truth),0.227784325198962
+qmsum,10k-15k,kivi score (truth),0.2306576202393234
+qmsum,15k-20k,kivi score (truth),0.18353461439757968
+qmsum,20k-25k,kivi score (truth),0.22762254250580247
+repobench-p_e,0k-5k,kivi score (truth),0.29457354150321363
+repobench-p_e,5k-10k,kivi score (truth),0.2594876257971931
+repobench-p_e,10k-15k,kivi score (truth),
+repobench-p_e,15k-20k,kivi score (truth),
+repobench-p_e,20k-25k,kivi score (truth),
+hotpotqa,0k-5k,duo score (truth),0.5330277464053468
+hotpotqa,5k-10k,duo score (truth),0.45102216019398944
+hotpotqa,10k-15k,duo score (truth),0.5441821864559416
+hotpotqa,15k-20k,duo score (truth),
+hotpotqa,20k-25k,duo score (truth),
+lcc,0k-5k,duo score (truth),0.35574843688027635
+lcc,5k-10k,duo score (truth),0.359915793878058
+lcc,10k-15k,duo score (truth),
+lcc,15k-20k,duo score (truth),
+lcc,20k-25k,duo score (truth),
+passage_retrieval_en,0k-5k,duo score (truth),
+passage_retrieval_en,5k-10k,duo score (truth),0.9685534591194969
+passage_retrieval_en,10k-15k,duo score (truth),0.9024390243902439
+passage_retrieval_en,15k-20k,duo score (truth),
+passage_retrieval_en,20k-25k,duo score (truth),
+qasper,0k-5k,duo score (truth),0.5139534063266268
+qasper,5k-10k,duo score (truth),0.3799776190165908
+qasper,10k-15k,duo score (truth),0.6799167391587992
+qasper,15k-20k,duo score (truth),
+qasper,20k-25k,duo score (truth),
+qmsum,0k-5k,duo score (truth),0.2118527370140221
+qmsum,5k-10k,duo score (truth),0.22337394959466092
+qmsum,10k-15k,duo score (truth),0.2190023521569856
+qmsum,15k-20k,duo score (truth),0.17618523414351067
+qmsum,20k-25k,duo score (truth),0.2487278733813912
+repobench-p_e,0k-5k,duo score (truth),0.36855936640318515
+repobench-p_e,5k-10k,duo score (truth),0.312935988318305
+repobench-p_e,10k-15k,duo score (truth),
+repobench-p_e,15k-20k,duo score (truth),
+repobench-p_e,20k-25k,duo score (truth),
+hotpotqa,0k-5k,no compression score (truth),0.5479779844981684
+hotpotqa,5k-10k,no compression score (truth),0.4578115782834556
+hotpotqa,10k-15k,no compression score (truth),0.5410883562327135
+hotpotqa,15k-20k,no compression score (truth),
+hotpotqa,20k-25k,no compression score (truth),
+lcc,0k-5k,no compression score (truth),0.33196811103925916
+lcc,5k-10k,no compression score (truth),0.24994911983759563
+lcc,10k-15k,no compression score (truth),
+lcc,15k-20k,no compression score (truth),
+lcc,20k-25k,no compression score (truth),
+passage_retrieval_en,0k-5k,no compression score (truth),
+passage_retrieval_en,5k-10k,no compression score (truth),0.9685534591194969
+passage_retrieval_en,10k-15k,no compression score (truth),0.9024390243902439
+passage_retrieval_en,15k-20k,no compression score (truth),
+passage_retrieval_en,20k-25k,no compression score (truth),
+qasper,0k-5k,no compression score (truth),0.4885676609735134
+qasper,5k-10k,no compression score (truth),0.3839986923698857
+qasper,10k-15k,no compression score (truth),0.6894185885120291
+qasper,15k-20k,no compression score (truth),
+qasper,20k-25k,no compression score (truth),
+qmsum,0k-5k,no compression score (truth),0.21039056570593492
+qmsum,5k-10k,no compression score (truth),0.2353047543861147
+qmsum,10k-15k,no compression score (truth),0.23084760898889503
+qmsum,15k-20k,no compression score (truth),0.18538955646032426
+qmsum,20k-25k,no compression score (truth),0.2553596237821302
+repobench-p_e,0k-5k,no compression score (truth),0.3174686572721721
+repobench-p_e,5k-10k,no compression score (truth),0.3007571263219624
+repobench-p_e,10k-15k,no compression score (truth),
+repobench-p_e,15k-20k,no compression score (truth),
+repobench-p_e,20k-25k,no compression score (truth),
+All,0k-5k,kivi score (truth),0.3746221629849301
+All,5k-10k,kivi score (truth),0.534669557591711
+All,10k-15k,kivi score (truth),0.46746197512295473
+All,15k-20k,kivi score (truth),0.18353461439757968
+All,20k-25k,kivi score (truth),0.22762254250580247
+All,0k-5k,duo score (truth),0.41085010736410554
+All,5k-10k,duo score (truth),0.5961466116964161
+All,10k-15k,duo score (truth),0.5056905152446024
+All,15k-20k,duo score (truth),0.17618523414351067
+All,20k-25k,duo score (truth),0.2487278733813912
+All,0k-5k,no compression score (truth),0.38234989486986726
+All,5k-10k,no compression score (truth),0.5971942708117388
+All,10k-15k,no compression score (truth),0.5083332601909817
+All,15k-20k,no compression score (truth),0.18538955646032426
+All,20k-25k,no compression score (truth),0.2553596237821302
